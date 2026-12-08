@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243e">
+<title>Escola Melhor, Futuro Melhor</title>
+<style>
+:root{
+ --navy:#10243e;--navy2:#183858;--gold:#f3c969;--teal:#43b6a4;
+ --bg:#f5f7fb;--ink:#26364a;--muted:#68788c;--surface:#fff;
+ --shadow:0 14px 40px rgba(16,36,62,.12);--radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;transition:.3s}
+body.dark{--bg:#101a28;--ink:#e8edf5;--muted:#bdc9d8;--surface:#1d2b40;--shadow:0 14px 40px rgba(0,0,0,.25)}
+.progress-top{position:fixed;top:0;left:0;height:4px;background:var(--gold);z-index:1000;width:0}
+header{position:sticky;top:0;z-index:100;background:rgba(16,36,62,.96);backdrop-filter:blur(12px);color:#fff;padding:14px 6%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-weight:900;letter-spacing:.4px;color:var(--gold);font-size:1.1rem}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:.92rem;opacity:.88;transition:.2s}
+nav a:hover,nav a.active{color:var(--gold);opacity:1}
+.header-actions{display:flex;gap:8px}
+button,.btn{border:0;cursor:pointer;font:inherit}
+.icon-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:9px 12px}
+.menu-toggle{display:none}
+.hero{min-height:76vh;color:#fff;display:grid;place-items:center;text-align:center;padding:90px 7%;background:linear-gradient(110deg,rgba(10,25,46,.88),rgba(10,25,46,.48)),url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-inner{max-width:900px}
+.eyebrow{display:inline-block;border:1px solid rgba(255,255,255,.35);padding:7px 14px;border-radius:50px;margin-bottom:22px;font-size:.9rem}
+.hero h1{font-size:clamp(2.4rem,6vw,4.8rem);line-height:1.08;margin-bottom:20px}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:clamp(1.05rem,2vw,1.3rem);max-width:700px;margin:0 auto 30px;color:#e8eef7}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:var(--navy);padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:800;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(243,201,105,.3)}
+.btn.alt{background:var(--navy);color:white}
+section{padding:78px 7%}
+.section-head{text-align:center;max-width:850px;margin:0 auto 42px}
+.kicker{color:#159181;font-weight:800;text-transform:uppercase;letter-spacing:1.6px;font-size:.8rem}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2;color:var(--navy);margin:8px 0 14px}
+body.dark h2{color:#f5d98e}
+.section-head p{color:var(--muted)}
+.intro{max-width:900px;margin:auto;text-align:center;font-size:1.1rem}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.feature-card{background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .25s;display:flex;flex-direction:column}
+.feature-card:hover{transform:translateY(-7px)}
+.feature-card img{height:190px;width:100%;object-fit:cover}
+.card-content{padding:24px}
+.card-content h3{color:var(--navy);margin-bottom:9px;font-size:1.2rem}
+body.dark .card-content h3{color:#f5d98e}
+.card-content p{color:var(--muted)}
+.card-content .detail{display:none;border-top:1px solid #dce4ed;margin-top:15px;padding-top:15px}
+.feature-card.open .detail{display:block}
+.expand{margin-top:14px;color:#168c7c;background:none;font-weight:800;text-align:left}
+.image-band{min-height:300px;border-radius:var(--radius);display:flex;align-items:center;padding:45px;color:white;background:linear-gradient(90deg,rgba(16,36,62,.92),rgba(16,36,62,.25)),url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=85') center/cover}
+.image-band>div{max-width:600px}
+.image-band h2{color:var(--gold)}
+.image-band p{font-size:1.08rem}
+.soft{background:#eaf0f8}
+body.dark .soft{background:#18283c}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.value{padding:26px;border:1px solid rgba(100,120,150,.18);border-radius:16px;background:var(--surface)}
+.value .emoji{font-size:2rem}
+.value h3{margin:8px 0;color:var(--navy)}
+body.dark .value h3{color:var(--gold)}
+.dark-section{background:var(--navy);color:white}
+.dark-section h2{color:var(--gold)}
+.dark-section .section-head p{color:#d2deeb}
+.content{max-width:1000px;margin:auto}
+.content h3{color:var(--gold);font-size:1.3rem;margin:28px 0 8px}
+.content p,.content li{color:#e6edf6}
+.content ul{padding-left:25px;margin:10px 0}
+.quote{margin-top:35px;background:var(--gold);color:var(--navy);padding:25px;border-radius:16px;text-align:center;font-size:1.3rem;font-weight:900}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;max-width:1000px;margin:auto}
+.step{background:var(--surface);border-left:4px solid var(--gold);border-radius:12px;padding:17px;box-shadow:0 5px 18px rgba(0,0,0,.04)}
+.step b{color:#159181}
+.panel{max-width:900px;margin:28px auto 0;background:var(--surface);padding:28px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel h3{color:var(--navy);margin-bottom:8px}
+body.dark .panel h3{color:var(--gold)}
+.checklist{display:grid;gap:10px;margin:20px 0}
+.check{display:flex;gap:12px;padding:13px;background:var(--bg);border-radius:12px;align-items:flex-start;cursor:pointer}
+.check input{margin-top:5px;accent-color:#159181;width:18px;height:18px}
+.track{height:12px;border-radius:50px;background:#dfe6ee;overflow:hidden;margin:12px 0}
+.fill{height:100%;background:linear-gradient(90deg,#159181,#43b6a4);width:0;transition:width .3s}
+.muted{color:var(--muted);font-size:.92rem}
+.action-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.action-row button{background:var(--navy);color:#fff;padding:11px 16px;border-radius:10px;font-weight:700}
+.action-row button.secondary{background:#e5ebf2;color:var(--ink)}
+.quiz-options{display:grid;gap:10px;margin-top:14px}
+.quiz-options button{text-align:left;padding:14px;border-radius:12px;background:var(--bg);border:1px solid #d6e0eb;color:var(--ink)}
+.quiz-options button:hover{border-color:var(--teal)}
+.quiz-options button.correct{background:#dff5e9;border-color:#2e9368;color:#154f39}
+.quiz-options button.wrong{background:#ffebe7;border-color:#d36b58;color:#783b2e}
+.feedback{margin-top:14px;min-height:28px;font-weight:700}
+.reflection{text-align:center}
+.reflection p{max-width:850px;margin:14px auto;color:var(--muted)}
+footer{background:#0b192b;color:#fff;text-align:center;padding:35px 20px}
+footer span{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(18px);transition:.55s}
+.reveal.visible{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:800px){header{flex-wrap:wrap}.menu-toggle{display:inline-block}nav{display:none;flex-direction:column;width:100%;align-items:flex-start;padding:10px 0}nav.open{display:flex}.header-actions{margin-left:auto}}
+@media(max-width:600px){section{padding:55px 5%}.hero{min-height:65vh;padding:65px 5%}.panel{padding:20px}.image-band{padding:28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="progress-top" id="topProgress"></div>
+<header>
+ <div class="logo">✦ ESCOLA MELHOR</div>
+ <div class="header-actions">
+  <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  <button class="icon-btn" id="themeToggle" title="Alternar tema" aria-label="Ativar modo escuro">🌙</button>
+ </div>
+ <nav id="mainNav">
+  <a href="#inicio">Início</a><a href="#acoes">Ações</a><a href="#convivencia">Convivência</a><a href="#civico">Cívico-Militar</a><a href="#desafio">Desafio</a><a href="#conclusao">Conclusão</a>
+ </nav>
+</header>
+<main>
+<section class="hero" id="inicio">
+ <div class="hero-inner">
+  <span class="eyebrow">🌟 Cidadania • Respeito • Aprendizagem</span>
+  <h1>A escola que queremos começa com <span>nossas atitudes</span></h1>
+  <p>Pequenas ações, grandes mudanças. Descubra ideias para tornar nosso cotidiano escolar mais acolhedor, organizado e inspirador.</p>
+  <a class="btn" href="#acoes">Explore as ações <span>↓</span></a>
+ </div>
+</section>
+<section>
+ <div class="section-head"><span class="kicker">Nosso propósito</span><h2>A escola que queremos construir</h2><p>Um espaço para aprender, conviver, desenvolver talentos e construir um futuro com mais oportunidades.</p></div>
+ <p class="intro">A escola é muito mais do que um lugar para aprender matérias e realizar provas. É um ambiente de convivência, desenvolvimento, amizades e formação de cidadãos. Respeito, responsabilidade, organização e cooperação ajudam a fazer esse espaço melhor para todos.</p>
+</section>
+<section id="acoes">
+ <div class="section-head"><span class="kicker">Atitudes em ação</span><h2>Seis ações que fazem a diferença</h2><p>Toque ou clique nos cartões para descobrir uma dica prática.</p></div>
+ <div class="feature-grid">
+  <article class="feature-card"><img loading="lazy" src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80" alt="Estudantes colaborando em grupo"><div class="card-content"><h3>🤝 Respeito ao próximo</h3><p>Tratar colegas, professores e funcionários com empatia e consideração.</p><button class="expand">＋ Descubra uma dica</button><div class="detail">Ouça sem interromper, use palavras educadas e acolha quem pensa diferente.</div></div></article>
+  <article class="feature-card"><img loading="lazy" src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=900&q=80" alt="Sala de aula organizada"><div class="card-content"><h3>🧹 Cuidado com a escola</h3><p>Preservar salas, carteiras, materiais e espaços coletivos.</p><button class="expand">＋ Descubra uma dica</button><div class="detail">Reserve alguns minutos no final da aula para organizar seu espaço e guardar materiais.</div></div></article>
+  <article class="feature-card"><img loading="lazy" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80" alt="Estudantes aprendendo"><div class="card-content"><h3>📚 Compromisso com os estudos</h3><p>Participar, realizar atividades e desenvolver responsabilidade.</p><button class="expand">＋ Descubra uma dica</button><div class="detail">Anote dúvidas, faça perguntas e divida tarefas grandes em pequenas metas.</div></div></article>
+  <article class="feature-card"><img loading="lazy" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80" alt="Professor conversando com estudantes"><div class="card-content"><h3>💬 Boa comunicação</h3><p>Resolver conflitos com diálogo, escuta e respeito.</p><button class="expand">＋ Descubra uma dica</button><div class="detail">Expresse seu ponto de vista sem ofender e peça ajuda quando o diálogo não for suficiente.</div></div></article>
+  <article class="feature-card"><img loading="lazy" src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80" alt="Natureza e cuidado ambiental"><div class="card-content"><h3>🌱 Sustentabilidade</h3><p>Economizar água e energia e cuidar do ambiente.</p><button class="expand">＋ Descubra uma dica</button><div class="detail">Identifique desperdícios e proponha uma ação ambiental que a turma possa realizar.</div></div></article>
+  <article class="feature-card"><img loading="lazy" src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=900&q=80" alt="Grupo apoiando uma iniciativa comunitária"><div class="card-content"><h3>❤️ Combate ao bullying</h3><p>Promover segurança, inclusão e apoio mútuo.</p><button class="expand">＋ Descubra uma dica</button><div class="detail">Não espalhe humilhações. Apoie quem precisa e comunique a equipe escolar.</div></div></article>
+ </div>
+</section>
+<section class="soft" id="convivencia">
+ <div class="section-head"><span class="kicker">Juntos somos melhores</span><h2>Respeito e convivência escolar</h2><p>Uma boa convivência depende da participação de todos e do cuidado com as diferenças.</p></div>
+ <div class="values-grid">
+  <div class="value"><div class="emoji">🫶</div><h3>Empatia</h3><p>Compreender que cada pessoa possui experiências, sentimentos e desafios próprios.</p></div>
+  <div class="value"><div class="emoji">🌈</div><h3>Inclusão</h3><p>Respeitar diferenças culturais, sociais e individuais e acolher a todos.</p></div>
+  <div class="value"><div class="emoji">🧩</div><h3>Cooperação</h3><p>Trabalhar em equipe e participar de projetos que beneficiem a comunidade.</p></div>
+ </div>
+</section>
+<section><div class="image-band"><div><span class="kicker">Ambiente acolhedor</span><h2>Aprender também é construir boas relações.</h2><p>Uma comunidade escolar forte é feita de participação, diálogo e cuidado diário.</p></div></div></section>
+<section class="dark-section" id="civico">
+ <div class="section-head"><span class="kicker">Organização e cidadania</span><h2>Colégio Cívico-Militar</h2><p>Disciplina, cidadania, responsabilidade e respeito, sempre acompanhados de diálogo e valorização da aprendizagem.</p></div>
+ <div class="content">
+  <h3>1. O que é um Colégio Cívico-Militar?</h3><p>É um modelo de organização escolar que combina o ensino regular com práticas relacionadas à disciplina, cidadania, organização e valores cívicos. Profissionais da educação continuam responsáveis pelo ensino, enquanto a equipe de gestão cívico-militar atua em aspectos de organização e convivência, conforme as regras de cada programa.</p>
+  <h3>2. A importância da disciplina</h3><p>Disciplina ajuda a compreender compromissos, respeitar horários, organizar materiais e assumir consequências. Também envolve autocontrole, responsabilidade, autonomia e consciência sobre o próprio comportamento.</p>
+  <h3>3. Hierarquia e respeito</h3><p>A hierarquia organiza funções e responsabilidades. Ela não deve significar autoritarismo: todos merecem dignidade, e estudantes precisam ter espaço para expressar opiniões, fazer perguntas e apresentar sugestões.</p>
+  <h3>4. Valores desenvolvidos</h3><ul><li><b>Respeito:</b> tratar todas as pessoas com dignidade.</li><li><b>Responsabilidade:</b> cumprir deveres e compromissos.</li><li><b>Honestidade:</b> agir com verdade e transparência.</li><li><b>Cidadania:</b> conhecer direitos e deveres e participar da sociedade.</li><li><b>Solidariedade:</b> apoiar quem precisa.</li><li><b>Organização:</b> cuidar dos espaços e materiais.</li></ul>
+  
+  <div class="quote">“Disciplina sem respeito não educa. Educação com responsabilidade transforma.”</div>
+ </div>
+</section>
+<section>
+ <div class="section-head"><span class="kicker">Comece hoje</span><h2>10 atitudes para colocar em prática</h2><p>Pequenas escolhas que ajudam a transformar a escola.</p></div>
+ <div class="steps">
+  <div class="step"><b>01</b> Cumprimentar colegas, professores e funcionários.</div><div class="step"><b>02</b> Chegar no horário e estar preparado.</div><div class="step"><b>03</b> Não jogar lixo no chão.</div><div class="step"><b>04</b> Respeitar opiniões diferentes.</div><div class="step"><b>05</b> Evitar brincadeiras ofensivas e bullying.</div><div class="step"><b>06</b> Cuidar dos materiais e espaços.</div><div class="step"><b>07</b> Ajudar colegas nas dificuldades.</div><div class="step"><b>08</b> Participar de projetos e atividades.</div><div class="step"><b>09</b> Resolver conflitos por meio do diálogo.</div><div class="step"><b>10</b> Ser responsável pelas próprias atitudes.</div>
+ </div>
+</section>
+<section class="soft" id="desafio">
+ <div class="section-head"><span class="kicker">Experimente</span><h2>Desafio: escola melhor começa comigo</h2><p>Marque suas atitudes e acompanhe seu progresso. Os dados são salvos neste dispositivo.</p></div>
+ <div class="panel">
+  <h3>🎯 Meu compromisso</h3><p class="muted">Cada atitude marcada é um passo em direção a uma convivência melhor.</p>
+  <div class="track" role="progressbar" aria-label="Progresso do desafio" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="challengeBar"><div class="fill" id="challengeFill"></div></div><p class="muted" id="challengeCount" aria-live="polite">0 de 10 atitudes</p>
+  <div class="checklist" id="challengeList"><label class="check"><input type="checkbox"> Cumprimentei alguém com educação.</label><label class="check"><input type="checkbox"> Mantive meu espaço organizado.</label><label class="check"><input type="checkbox"> Respeitei uma opinião diferente.</label><label class="check"><input type="checkbox"> Ajudei um colega.</label><label class="check"><input type="checkbox"> Evitei brincadeiras ofensivas.</label><label class="check"><input type="checkbox"> Participei da aula.</label><label class="check"><input type="checkbox"> Cuidei da água e da energia.</label><label class="check"><input type="checkbox"> Resolvi um desentendimento com diálogo.</label><label class="check"><input type="checkbox"> Cuidei dos materiais da escola.</label><label class="check"><input type="checkbox"> Fiz algo para acolher alguém.</label></div>
+  <div class="action-row"><button class="secondary" id="resetChallenge">Limpar meu progresso</button></div><p class="muted" style="margin-top:12px">O objetivo não é competir: é perceber como pequenas atitudes melhoram a convivência.</p>
+ </div>
+ <div class="panel" id="quiz"><h3>🧠 Quiz rápido</h3><p class="muted">Teste o que você aprendeu.</p><div id="quizArea"><p id="quizQuestion" style="font-weight:800;margin-top:16px"></p><div id="quizOptions" class="quiz-options"></div><p id="quizFeedback" class="feedback" aria-live="polite"></p><div class="action-row"><button id="nextQuestion" hidden>Próxima pergunta</button></div></div></div>
+</section>
+<section class="reflection" id="conclusao">
+ <div class="section-head"><span class="kicker">Nosso futuro</span><h2>Uma escola melhor é uma construção coletiva</h2></div>
+ <p>Melhorar o cotidiano escolar é uma responsabilidade coletiva. Não depende apenas da direção ou dos professores, mas também de cada estudante, família e funcionário.</p><p>Valores como disciplina, respeito e cidadania devem caminhar juntos com diálogo, inclusão e qualidade do ensino. Uma escola de qualidade não é construída apenas por regras, mas por pessoas que se respeitam, aprendem e trabalham juntas.</p>
+ <h2 style="margin-top:28px">✨ A mudança começa com cada um de nós!</h2>
+</section>
+</main>
+<footer><p>✦ <span>ESCOLA MELHOR, FUTURO MELHOR</span> ✦</p><p>Educação, respeito e cidadania transformam o mundo.</p><p>Projeto escolar | 2026</p></footer>
+<script>
+(()=>{
+ const $=s=>document.querySelector(s);
+ const progress=$('#topProgress');
+ function scrollProgress(){let max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'}
+ addEventListener('scroll',scrollProgress,{passive:true});scrollProgress();
+ const menu=$('#menuToggle'),nav=$('#mainNav');
+ menu.addEventListener('click',()=>{let open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open);menu.textContent=open?'✕':'☰'});
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+ const theme=$('#themeToggle');if(localStorage.getItem('school-theme')==='dark')document.body.classList.add('dark');
+ function syncTheme(){let dark=document.body.classList.contains('dark');theme.textContent=dark?'☀️':'🌙';theme.setAttribute('aria-label',dark?'Ativar modo claro':'Ativar modo escuro')}
+ syncTheme();theme.addEventListener('click',()=>{document.body.classList.toggle('dark');localStorage.setItem('school-theme',document.body.classList.contains('dark')?'dark':'light');syncTheme()});
+ document.querySelectorAll('.feature-card').forEach(card=>{let btn=card.querySelector('.expand');btn.addEventListener('click',()=>{card.classList.toggle('open');btn.textContent=card.classList.contains('open')?'− Ocultar dica':'＋ Descubra uma dica'})});
+ const reveal=document.querySelectorAll('section .section-head,section .feature-card,section .panel,section .value,section .step');
+ if('IntersectionObserver'in window){let obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08});reveal.forEach(e=>{e.classList.add('reveal');obs.observe(e)})}else reveal.forEach(e=>e.classList.add('visible'));
+ const checks=[...document.querySelectorAll('#challengeList input')],key='school-challenge-v2';
+ try{let saved=JSON.parse(localStorage.getItem(key)||'[]');checks.forEach((c,i)=>c.checked=!!saved[i])}catch(e){}
+ function update(){let n=checks.filter(c=>c.checked).length;$('#challengeFill').style.width=n/checks.length*100+'%';$('#challengeCount').textContent=`${n} de ${checks.length} atitudes concluídas`;$('#challengeBar').setAttribute('aria-valuenow',n);try{localStorage.setItem(key,JSON.stringify(checks.map(c=>c.checked)))}catch(e){}}
+ checks.forEach(c=>c.addEventListener('change',update));$('#resetChallenge').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);update()});update();
+ const questions=[
+ {q:'Qual atitude ajuda a resolver conflitos na escola?',o:['Ofender para vencer','Conversar e ouvir o outro','Ignorar sempre'],a:1,e:'O diálogo permite compreender pontos de vista e buscar soluções respeitosas.'},
+ {q:'O que significa cuidar do espaço escolar?',o:['Preservar materiais e manter ambientes limpos','Deixar tudo para outras pessoas','Usar materiais sem cuidado'],a:0,e:'A escola é um espaço coletivo e todos podem colaborar.'},
+ {q:'Disciplina também envolve:',o:['Medo de fazer perguntas','Obediência sem diálogo','Autocontrole, responsabilidade e autonomia'],a:2,e:'Disciplina deve caminhar com respeito, responsabilidade, autonomia e diálogo.'}
+ ];
+ let qi=0,score=0,answered=false;
+ function render(){answered=false;let q=questions[qi];$('#quizQuestion').textContent=`Pergunta ${qi+1} de ${questions.length}: ${q.q}`;$('#quizFeedback').textContent='';$('#nextQuestion').hidden=true;$('#nextQuestion').textContent=qi===questions.length-1?'Ver resultado':'Próxima pergunta';let box=$('#quizOptions');box.innerHTML='';q.o.forEach((txt,i)=>{let b=document.createElement('button');b.textContent=txt;b.type='button';b.addEventListener('click',()=>{if(answered)return;answered=true;let ok=i===q.a;if(ok)score++;b.classList.add(ok?'correct':'wrong');[...box.children].forEach((other,j)=>{other.disabled=true;if(j===q.a)other.classList.add('correct')});$('#quizFeedback').textContent=(ok?'Muito bem! ':'Vamos aprender! ')+q.e;$('#nextQuestion').hidden=false});box.appendChild(b)})}
+ function result(){ $('#quizArea').innerHTML=`<h3>Você acertou ${score} de ${questions.length}!</h3><p style="margin-top:10px">${score===questions.length?'Excelente! Você compreendeu os pontos principais.':'Continue explorando o conteúdo e tente novamente.'}</p><div class="action-row"><button id="retryQuiz">Refazer quiz</button></div>`;$('#retryQuiz').addEventListener('click',()=>{qi=0;score=0;$('#quizArea').innerHTML='<p id="quizQuestion" style="font-weight:800;margin-top:16px"></p><div id="quizOptions" class="quiz-options"></div><p id="quizFeedback" class="feedback" aria-live="polite"></p><div class="action-row"><button id="nextQuestion" hidden>Próxima pergunta</button></div>';$('#nextQuestion').addEventListener('click',next);render()})}
+ function next(){if(qi<questions.length-1){qi++;render()}else result()}
+ $('#nextQuestion').addEventListener('click',next);render();
+ const links=[...nav.querySelectorAll('a')],sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ if('IntersectionObserver'in window){let activeObs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});sections.forEach(s=>activeObs.observe(s))}
+})();
+</script>
+</body>
+</html>
